@@ -1,36 +1,41 @@
-from django.shortcuts import render
 from django.views.generic import ListView, DetailView
-from billing.models import Cliente, Factura, Cobro
 from .models import Cliente, Factura, Cobro
-from django.views.generic import TemplateView, CreateView, UpdateView, DeleteView
 from django.urls import reverse_lazy
+from django.views.generic import CreateView, UpdateView, DeleteView
+from .models import Cliente, Factura, Cobro
 
-# UD4.2a
+# UD3.7a
 class ClienteListView(ListView):
     model = Cliente
     template_name = 'billing/cliente_list.html'
+    # UD3.8b 
+    paginate_by = 3
 
-# UD4.2a
+# UD3.7a
 class ClienteDetailView(DetailView):
     model = Cliente
     template_name = 'billing/cliente_detail.html'
 
-# UD4.2a
+# UD3.7a
 class FacturaListView(ListView):
     model = Factura
     template_name = 'billing/factura_list.html'
+    # UD3.8b
+    paginate_by = 3
 
-# UD4.2a
+# UD3.7a
 class FacturaDetailView(DetailView):
     model = Factura
     template_name = 'billing/factura_detail.html'
 
-# UD4.2a
+# UD3.7a
 class CobroListView(ListView):
     model = Cobro
     template_name = 'billing/cobro_list.html'
+    # UD3.8b
+    paginate_by = 3
 
-# UD4.2a
+# UD3.7a
 class CobroDetailView(DetailView):
     model = Cobro
     template_name = 'billing/cobro_detail.html'
@@ -38,54 +43,78 @@ class CobroDetailView(DetailView):
 # UD4.2a
 class ClienteCreateView(CreateView):
     model = Cliente
-    template_name = '/billing/base_create_udpate.html'
-    success_url = reverse_lazy('cliente_update')
+    fields = '__all__'
+    template_name = 'common/base_create_update.html'
+    # UD4.2c
+    titulo_creacion = "Crear nuevo cliente"
+    titulo_actualizacion = None
+    url_borrado = None
+
+    def get_success_url(self):
+        return reverse_lazy('cliente_update', kwargs={'pk': self.object.id})
 
 # UD4.2a
 class ClienteUpdateView(UpdateView):
     model = Cliente
-    template_name = '/billing/base_create_udpate.html'
-    success_url = reverse_lazy('cliente_update')
+    fields = '__all__'
+    template_name = 'common/base_create_update.html'
+    # UD4.2c
+    titulo_creacion = None
+    titulo_actualizacion = "Actualizar cliente"
+    url_borrado = 'cliente_delete'
 
-# UD4.2a
-class ClienteDeleteView(DeleteView):
-    model = Cliente
-    template_name = 'billing/base_create_delete.html'
-    success_url = reverse_lazy('cliente_list')
-    
+    def get_success_url(self):
+        return reverse_lazy('cliente_update', kwargs={'pk': self.object.id})
+
+
 # UD4.2a
 class FacturaCreateView(CreateView):
     model = Factura
-    template_name = '/billing/base_create_udpate.html'
-    success_url = reverse_lazy('factura_update')
+    fields = '__all__'
+    template_name = 'common/base_create_update.html'
+    # UD4.2c
+    titulo_creacion = "Crear nueva factura"
+    titulo_actualizacion = None
+    url_borrado = None
+
+    def get_success_url(self):
+        return reverse_lazy('factura_update', kwargs={'pk': self.object.id})
 
 # UD4.2a
 class FacturaUpdateView(UpdateView):
     model = Factura
-    template_name = '/billing/base_create_udpate.html'
-    success_url = reverse_lazy('factura_update')
+    fields = '__all__'
+    template_name = 'common/base_create_update.html'
+    # UD4.2c
+    titulo_creacion = None
+    titulo_actualizacion = "Actualizar factura"
+    url_borrado = 'factura_delete'
 
-# UD4.2a
-class FacturaDeleteView(DeleteView):
-    model = Factura 
-    template_name = '/billing/base_confirm_delete.html'
-    success_url = reverse_lazy('factura_list')
+    def get_success_url(self):
+        return reverse_lazy('factura_update', kwargs={'pk': self.object.id})
 
 # UD4.2a
 class CobroCreateView(CreateView):
     model = Cobro
-    template_name = 'billing/base_create_udpate.html'
-    success_url = reverse_lazy('cobro_update')
+    fields = '__all__'
+    template_name = 'common/base_create_update.html'
+    # UD4.2c
+    titulo_creacion = "Registrar nuevo cobro"
+    titulo_actualizacion = None
+    url_borrado = None
+
+    def get_success_url(self):
+        return reverse_lazy('cobro_update', kwargs={'pk': self.object.id})
 
 # UD4.2a
 class CobroUpdateView(UpdateView):
     model = Cobro
-    template_name = 'billing/base_create_udpate.html'
-    success_url = reverse_lazy('cobro_update')
+    fields = '__all__'
+    template_name = 'common/base_create_update.html'
+    # UD4.2c
+    titulo_creacion = None
+    titulo_actualizacion = "Actualizar cobro"
+    url_borrado = 'cobro_delete'
 
-# UD4.2a
-class CobroDeleteView(DeleteView):
-    model = Cobro
-    template_name = 'billing/base_confirm_delete.html'
-    success_url = reverse_lazy('cobro_list')
-
+    def get_success_url(self):
+        return reverse_lazy('cobro_update', kwargs={'pk': self.object.id})

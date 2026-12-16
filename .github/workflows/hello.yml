@@ -1,0 +1,24 @@
+name: Hello World
+
+on:
+  push:
+  # Ampliación 2: permite lanzar el workflow a mano desde la pestaña Actions
+  workflow_dispatch:
+
+jobs:
+  saludo:
+    runs-on: ubuntu-latest
+    steps:
+      # Ampliación 3: descarga el código del repositorio en el runner
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Saludar
+        run: echo "Hello World"
+
+      # Ampliación 1: segundo step con la fecha actual
+      - name: Mostrar la fecha
+        run: echo "Fecha actual: $(date)"
+
+      - name: Listar archivos del repositorio
+        run: ls -la
